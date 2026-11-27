@@ -15,18 +15,7 @@ HTML validation checks user input in the browser before form submission. This be
 | `type` | Specifies input type, such as email or date. |
 | `accept` | Filters file choices; does not guarantee file type. |
 
-## 2. Naming Conventions
-
-| Prefix | Example |
-| --- | --- |
-| txt_ | txt_name |
-| sel_ | sel_district |
-| rd_ | rd_gender |
-| file_ | file_photo |
-| btn_ | btn_submit |
-| chk_ | chk_terms |
-
-## 3. Complete Registration Page
+## 2. Complete Registration Page
 
 ```html
 <!DOCTYPE html>
@@ -158,7 +147,7 @@ HTML validation checks user input in the browser before form submission. This be
 </html>
 ```
 
-## 4. Understanding Patterns
+## 3. Understanding Patterns
 
 | Pattern | Meaning |
 | --- | --- |
@@ -171,11 +160,11 @@ HTML validation checks user input in the browser before form submission. This be
 | `(?=.*[@#$!%*?&])` | At least one specified special character. |
 | `.{8,20}` | 8–20 characters. |
 
-## 5. DOB Validation
+## 4. DOB Validation
 
 The script gets today's local date, formats it as YYYY-MM-DD and sets the maximum allowed date dynamically to prevent future dates.
 
-## 6. Min and Max Example
+## 5. Min and Max Example
 
 ```html
 <input type="number" name="txt_age" min="18" max="60" required>
