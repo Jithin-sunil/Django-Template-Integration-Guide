@@ -88,7 +88,100 @@ Guest/
 
 6. Create the corresponding view and URL to display the index page, if not already configured.
 
-## Step 5: Run and Verify
+## Step 5: Template Inheritance (Header and Footer)
+
+### What is template inheritance?
+
+Template inheritance allows us to reuse common HTML code, such as the header, navigation bar, footer, CSS and JavaScript, across multiple pages without repeating the same code.
+
+### 5.1 Create Header.html
+
+1. Create a file named `Header.html` inside the templates folder.
+2. Copy the entire HTML code from the integrated homepage into `Header.html`.
+3. Identify the common header, navigation bar and footer sections.
+4. Remove the page-specific content between the header and footer.
+5. Replace the removed content with `{% block content %}` and `{% endblock %}`.
+
+### 5.2 Structure of Header.html
+
+```django
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Application</title>
+    <!-- Common CSS Links -->
+</head>
+<body>
+
+    <!-- Header Section and Navigation Bar -->
+
+    {% block content %}
+
+    {% endblock %}
+
+    <!-- Footer Section -->
+
+    <!-- Common JavaScript Files -->
+
+</body>
+</html>
+```
+
+Both the header and footer are maintained inside `Header.html`. There is no need to create a separate footer file.
+
+### 5.3 Extend the Header Template
+
+To use the common layout on another page, add the `{% extends %}` tag at the top of the HTML file and place the page-specific content inside the content block.
+
+**Example: About.html**
+
+```django
+{% extends 'Guest/Header.html' %}
+{% load static %}
+
+{% block content %}
+
+    <h1>About Us</h1>
+    <!-- Page-Specific Content -->
+
+{% endblock %}
+```
+
+The header, footer, CSS and JavaScript are inherited automatically from `Header.html`.
+
+**Example folder structure:**
+
+```text
+Guest/
+└── templates/
+    └── Guest/
+        ├── Header.html
+        ├── index.html
+        └── About.html
+```
+
+Use the actual template path in your project. For example, if `Header.html` is directly inside `templates/`, use `{% extends 'Header.html' %}` instead.
+
+### 5.4 Django Template Tags
+
+| Template Tag | Purpose |
+| --- | --- |
+| `{% extends %}` | Inherits the common layout from another template. |
+| `{% block content %}` | Defines the beginning of the replaceable content section. |
+| `{% endblock %}` | Marks the end of the content section. |
+
+### Important Points
+
+- Always place `{% extends %}` at the top of the child template.
+- Keep common header, footer, CSS and JavaScript inside `Header.html`.
+- Add `{% load static %}` to each template that uses the static tag.
+- Keep only page-specific content inside the content block. Apply this to `index.html` as well if it should use the common layout.
+- Follow the same method for Admin and User modules. Guest and User can share a common layout.
+- Changes to `Header.html` automatically reflect on all pages extending it.
+
+## Step 6: Run and Verify
 
 Run the Django project using:
 
